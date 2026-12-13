@@ -9,10 +9,10 @@ const Cambios = {
         const [rows] = await db.query('SELECT * FROM delegacion_cambios WHERE id = ?', [id]);
         return rows[0];
     },
-    create: async ({ id_cambio, id_chofer, tipo_cambio, fecha_original, fecha_solicitada, motivo, estado, created_at }) => {
+    create: async ({id_chofer, tipo_cambio, fecha_original, fecha_solicitada, motivo, estado, created_at }) => {
         const [result] = await db.query(
-            'INSERT INTO delegacion_cambios (id_cambio, id_chofer, tipo_cambio, fecha_original, fecha_solicitada, motivo, estado, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-            [id_cambio, id_chofer, tipo_cambio, fecha_original, fecha_solicitada, motivo, estado, created_at]
+            'INSERT INTO delegacion_cambios (id_chofer, tipo_cambio, fecha_original, fecha_solicitada, motivo, estado, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            [id_chofer, tipo_cambio, fecha_original, fecha_solicitada, motivo, estado, created_at]
         );
         return result.insertId; 
     },
