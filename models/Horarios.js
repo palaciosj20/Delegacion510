@@ -10,22 +10,22 @@ const Horarios = {
         const [rows] = await db.query('SELECT * FROM delegacion_horarios WHERE id_horario = ?', [id_horario]);
         return rows[0];
     },
-    create: async ({ id_coche, patente, modelo, año, estado, mecanica, created_at}) => {
+    create: async ({ id_coche, patente, modelo, año, estado, mecanica, activo, created_at}) => {
         const [result] = await db.query(
-            'INSERT INTO delegacion_horarios (id_coche, patente, modelo, año, estado, mecanica, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-            [id_coche, patente, modelo, año, estado, mecanica, created_at]
+            'INSERT INTO delegacion_horarios (id_coche, patente, modelo, año, estado, mecanica, activo, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            [id_coche, patente, modelo, año, estado, mecanica, activo, created_at]
         );
         return result.insertId;
     },
-    update: async (id_horario, {id_coche, patente, modelo, año, estado, mecanica, created_at}) => {
+    update: async (id_horario, {id_coche, patente, modelo, año, estado, mecanica, activo, created_at}) => {
         const [result] = await db.query(
-            'UPDATE delegacion_horarios SET id_coche = ?, patente = ?, modelo = ?, año = ?, estado = ?, mecanica = ?, created_at = ? WHERE id_horario = ?',
-            [id_coche, patente, modelo, año, estado, mecanica, created_at, id_horario]
+            'UPDATE delegacion_horarios SET id_coche = ?, patente = ?, modelo = ?, año = ?, estado = ?, mecanica = ?, activo = ?, created_at = ? WHERE id_horario = ?',
+            [id_coche, patente, modelo, año, estado, mecanica, activo, created_at, id_horario]
         );
         return result.affectedRows > 0;
     },
     delete: async (id_horario) => {
-        const [result] = await db.query('DELETE FROM delegacion_horarios WHERE id_horario = ?', [id_horario]);
+        const [result] = await db.query('UPDATE delegacion_horarios SET activo = 0 WHERE id_horario = ?', [id_horario]);
         return result.affectedRows > 0;
     }
 }
