@@ -1,11 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delegacion Metropol 510</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Delegación | Gestión de Línea</title>
+  <link rel="stylesheet" href="/styles/variables.css">
+  <link rel="stylesheet" href="/styles/global.css">
+  <link rel="stylesheet" href="/styles/index.css">
 </head>
 <body>
-    
+
+  <header class="navbar">
+    <div class="container navbar-content">
+      <a href="/index.html" class="brand">
+        <span class="brand-badge">DELEGACIÓN</span>
+        <span>Gestión Operativa</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/index.html" class="active">Inicio</a></li>
+        <li><a href="/pages/choferes.html">Choferes</a></li>
+        <li><a href="/pages/horarios.html">Horarios</a></li>
+        <li><a href="/pages/coches.html">Coches</a></li>
+        <li><a href="/pages/vacaciones.html">Vacaciones</a></li>
+        <li><a href="/pages/suspensiones.html">Suspensiones</a></li>
+        <li><a href="/pages/siniestros.html">Siniestros</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <span id="usuario-activo">Delegado</span>
+        <button type="button" id="btn-logout" class="btn btn-outline-light">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h1>Panel General de Delegación</h1>
+      <p>Control operativo de personal, diagrama de servicios, flota y novedades de la línea.</p>
+    </section>
+
+    <!-- Indicadores rápidos (se completarán desde el backend con JS) -->
+    <section class="kpi-grid" aria-label="Resumen operativo">
+      <article class="kpi-card">
+        <span class="kpi-label">Choferes Activos</span>
+        <span class="kpi-value" id="kpi-choferes">--</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Coches en Servicio</span>
+        <span class="kpi-value" id="kpi-coches">--</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">En Vacaciones</span>
+        <span class="kpi-value" id="kpi-vacaciones">--</span>
+      </article>
+      <article class="kpi-card kpi-alert">
+        <span class="kpi-label">Suspensiones Vigentes</span>
+        <span class="kpi-value" id="kpi-suspensiones">--</span>
+      </article>
+    </section>
+
+    <!-- Accesos a los 6 módulos principales -->
+    <h2 class="section-title">Módulos de Gestión</h2>
+    <section class="modules-grid">
+      <article class="module-card">
+        <div>
+          <h2>Padrón de Choferes</h2>
+          <p>Altas, bajas, modificaciones, legajos, documentación (DNI/CUIL), antigüedad, coche asignado e historial completo.</p>
+        </div>
+        <a href="/pages/choferes.html" class="btn btn-primary">Gestionar Choferes</a>
+      </article>
+
+      <article class="module-card">
+        <div>
+          <h2>Planilla de Horarios</h2>
+          <p>Diagrama de turnos, asignación diaria de servicios, control de francos e historial de cambios operativos.</p>
+        </div>
+        <a href="/pages/horarios.html" class="btn btn-secondary">Ver Planillas</a>
+      </article>
+
+      <article class="module-card">
+        <div>
+          <h2>Coches y Unidades</h2>
+          <p>Estado mecánico de la flota, disponibilidad operativa de cada interno y chofer titular asignado.</p>
+        </div>
+        <a href="/pages/coches.html" class="btn btn-secondary">Ver Unidades</a>
+      </article>
+
+      <article class="module-card">
+        <div>
+          <h2>Control de Vacaciones</h2>
+          <p>Personal actualmente de licencia, cronograma de fechas y cálculo de días tomados y restantes por chofer.</p>
+        </div>
+        <a href="/pages/vacaciones.html" class="btn btn-secondary">Gestionar Vacaciones</a>
+      </article>
+
+      <article class="module-card">
+        <div>
+          <h2>Suspensiones</h2>
+          <p>Registro, seguimiento e historial de sanciones disciplinarias aplicadas al personal.</p>
+        </div>
+        <a href="/pages/suspensiones.html" class="btn btn-secondary">Ver Suspensiones</a>
+      </article>
+
+      <article class="module-card">
+        <div>
+          <h2>Historial de Siniestros</h2>
+          <p>Carga y seguimiento de incidentes viales vinculados por unidad y conductor.</p>
+        </div>
+        <a href="/pages/siniestros.html" class="btn btn-secondary">Ver Siniestros</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Sistema Interno de Gestión Sindical y Operativa
+    </div>
+  </footer>
+
 </body>
 </html>
