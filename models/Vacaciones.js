@@ -10,10 +10,10 @@ exports.getById = async (id_vacacion) => {
     return rows[0];
 }
 
-exports.create = async ({ id_vacacion, id_chofer, dias_totales, dias_tomados, dias_restantes, fecha_inicio, fecha_fin, created_at }) => {
+exports.create = async ({ id_chofer, dias_totales, dias_tomados, dias_restantes, fecha_inicio, fecha_fin, created_at }) => {
     const [result] = await db.query(
-        'INSERT INTO delegacion_vacaciones (id_vacacion, id_chofer, dias_totales, dias_tomados, dias_restantes, fecha_inicio, fecha_fin, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        [id_vacacion, id_chofer, dias_totales, dias_tomados, dias_restantes, fecha_inicio, fecha_fin, created_at]
+        'INSERT INTO delegacion_vacaciones (id_chofer, dias_totales, dias_tomados, dias_restantes, fecha_inicio, fecha_fin, created_at) VALUES (?,s ?, ?, ?, ?, ?, ?)',
+        [id_chofer, dias_totales, dias_tomados, dias_restantes, fecha_inicio, fecha_fin, created_at]
     );
     return result.insertId; 
 }

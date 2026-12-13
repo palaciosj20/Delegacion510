@@ -10,10 +10,10 @@ const Horarios = {
         const [rows] = await db.query('SELECT * FROM delegacion_horarios WHERE id_horario = ?', [id_horario]);
         return rows[0];
     },
-    create: async ({id_horario, id_coche, patente, modelo, año, estado, mecanica, created_at}) => {
+    create: async ({ id_coche, patente, modelo, año, estado, mecanica, created_at}) => {
         const [result] = await db.query(
-            'INSERT INTO delegacion_horarios (id_horario, id_coche, patente, modelo, año, estado, mecanica, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-            [id_horario, id_coche, patente, modelo, año, estado, mecanica, created_at]
+            'INSERT INTO delegacion_horarios (id_coche, patente, modelo, año, estado, mecanica, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            [id_coche, patente, modelo, año, estado, mecanica, created_at]
         );
         return result.insertId;
     },

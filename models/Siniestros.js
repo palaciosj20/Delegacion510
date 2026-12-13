@@ -9,10 +9,10 @@ const Siniestros = {
         const [rows] = await db.query('SELECT * FROM delegacion_siniestros WHERE id_siniestro = ?', [id_siniestro]);
         return rows[0];
     },
-    create: async ({ id_siniestro, id_chofer, fecha_siniestro, descripcion, estado, created_at }) => {
+    create: async ({ id_chofer, fecha_siniestro, descripcion, estado, created_at }) => {
         const [result] = await db.query(
-            'INSERT INTO delegacion_siniestros (id_siniestro, id_chofer, fecha_siniestro, descripcion, estado, created_at) VALUES (?, ?, ?, ?, ?, ?)',
-            [id_siniestro, id_chofer, fecha_siniestro, descripcion, estado, created_at]
+            'INSERT INTO delegacion_siniestros (id_chofer, fecha_siniestro, descripcion, estado, created_at) VALUES (?, ?, ?, ?, ?)',
+            [id_chofer, fecha_siniestro, descripcion, estado, created_at]
         );
         return result.insertId; 
     },

@@ -9,10 +9,10 @@ const Coches = {
         const [rows] = await db.query('SELECT * FROM delegacion_cambios WHERE id_coche = ?', [id_coche]);
         return rows[0];
     },
-    create: async ({id_coche, patente, modelo, año, estado, mecanica, created_at}) => {
+    create: async ({patente, modelo, año, estado, mecanica, created_at}) => {
         const [result] = await db.query(
-            'INSERT INTO delegacion_cambios (id_coche, patente, modelo, año, estado, mecanica, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-            [id_coche, patente, modelo, año, estado, mecanica, created_at]
+            'INSERT INTO delegacion_cambios (patente, modelo, año, estado, mecanica, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+            [patente, modelo, año, estado, mecanica, created_at]
         );
         return result.insertId; 
     },
