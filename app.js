@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 require('dotenv').config();
 const apiKeyAuth = require('./middleware/checkapiKey');
 
@@ -14,10 +15,15 @@ const vacacionesRoutes = require('./routes/vacacionesRoutes');
 
 const api = express();
 
+// 1. Middlewares de parseo y archivos estáticos (públicos para que cargue el frontend)
 api.use(express.json());
-api.use(apiKeyAuth);
+api.use(express.urlencoded({ extended: true }));
+api.use(express.static(path.join(__dirname, 'frontend')));
 
-// Montaje de rutas
+// 2. Autenticación por API Key (solo protege las rutas /api/*)
+api.use('/api', apiKeyAuth);
+
+// 3. Montaje de rutas
 api.use('/api/cambios', cambiosRoutes);
 api.use('/api/choferes', choferRoutes);
 api.use('/api/coches', cocheRoutes);
