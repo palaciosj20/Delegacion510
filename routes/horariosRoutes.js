@@ -1,11 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const horarioController = require('../controllers/horarioController');
+const horariosController = require('../controllers/horariosController');
 
-router.get('/getall', horarioController.getAllHorarios);
-router.get('/getbyid/:id', horarioController.getHorarioById);
-router.post('/create', horarioController.createHorario);
-router.put('/update/:id', horarioController.updateHorario);
-router.delete('/delete/:id', horarioController.deleteHorario);
+router.get('/getall', horariosController.getAllHorarios);
+router.get('/getbyid/:id', horariosController.getHorarioById);
+router.post('/create', horariosController.createHorario);
+router.put('/update/:id', horariosController.updateHorario);
+router.delete('/delete/:id', horariosController.deleteHorario);
 
 module.exports = router;
